@@ -20,6 +20,9 @@
 
     shellInit = ''
       set -g fish_greeting ""
+      set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+      set -gx MANROFFOPT "-c"
+      set -gx BAT_THEME "TwoDark"
       starship init fish | source
     '';
   };

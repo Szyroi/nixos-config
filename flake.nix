@@ -42,12 +42,17 @@
     nixland = {
       url = "github:Szyroi/nixland";
     };
+
+    millennium = {
+      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    };
   };
 
   outputs = {
     self,
     nixpkgs,
     home-manager,
+    millennium,
     ...
   } @ inputs: let
     username = "szyroi";
@@ -82,6 +87,11 @@
         modules =
           [
             nixDefaultsModule
+            {
+              nixpkgs.overlays = [
+                millennium.overlays.default
+              ];
+            }
             inputs.qylock.nixosModules.default
             inputs.stylix.nixosModules.stylix
             ./hosts/${host}

@@ -1,6 +1,5 @@
 {
   pkgs,
-  config,
   username,
   ...
 }: {
@@ -9,7 +8,6 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    nvtopPackages.nvidia
     liquidctl
     lm_sensors
   ];
@@ -21,18 +19,14 @@
     modesetting.enable = true;
     nvidiaSettings = true;
     open = true;
-    nvidiaPersistenced = false;
-    powerManagement.enable = true;
+    powerManagement.enable = false;
     powerManagement.finegrained = false;
-    package = config.boot.kernelPackages.nvidiaPackages.latest;
   };
 
-  powerManagement = {
-    cpuFreqGovernor = "powersave";
-    cpufreq = {
-      min = 425000; # 425 MHz
-      max = 5200000; # 5.2 GHz
-    };
+  environment.sessionVariables = {
+    # NVIDIA / Wayland
+    GBM_BACKEND = "nvidia-drm";
+    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
   };
 
   services.auto-epp = {
@@ -44,12 +38,4 @@
       };
     };
   };
-
-  boot.kernelParams = [
-    "nvidia-drm.modeset=1"
-    "nvidia-drm.fbdev=1"
-    "nvidia.NVreg_EnableGpuFirmware=0"
-    "pcie_aspm=off"
-    "nvme_core.default_ps_max_latency_us=0"
-  ];
 }
