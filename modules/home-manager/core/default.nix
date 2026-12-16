@@ -6,5 +6,6 @@
     ./starship.nix
     ./fastfetch.nix
     ./shell.nix
+    ./keepassxc.nix
   ];
 }

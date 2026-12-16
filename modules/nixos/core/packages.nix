@@ -15,5 +15,7 @@
     playerctl
     cliamp
     zathura
+    efibootmgr
+    sbctl
   ];
 }

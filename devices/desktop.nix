@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   username,
   ...
 }: {
@@ -21,6 +22,25 @@
     open = true;
     powerManagement.enable = false;
     powerManagement.finegrained = false;
+  };
+
+  boot = {
+    loader = {
+      systemd-boot = {
+        enable = lib.mkForce false;
+        consoleMode = "max";
+      };
+
+      efi = {
+        canTouchEfiVariables = true;
+        efiSysMountPoint = "/boot";
+      };
+    };
+
+    lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+    };
   };
 
   environment.sessionVariables = {

@@ -12,7 +12,7 @@
 
   programs.qylock = {
     enable = true;
-    theme = "sword";
+    theme = "clockwork";
     sddm.enable = true;
     quickshell.enable = true;
   };

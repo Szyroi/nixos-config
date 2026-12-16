@@ -10,7 +10,7 @@
     pavucontrol
     texliveFull
     texstudio
-    jetbrains.idea
+    intellij-idea
     networkmanagerapplet
   ];
 }

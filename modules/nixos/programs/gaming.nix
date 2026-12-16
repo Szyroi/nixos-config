@@ -10,7 +10,7 @@
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
 
-    package = pkgs.millennium-steam;
+    package = pkgs.steamWithMillennium;
     extraPackages = with pkgs; [
       mangohud
       gamescope
@@ -34,7 +34,7 @@
 
   environment.systemPackages = with pkgs; [
     vulkan-tools
-    nvtopPackages.nvidia
+    nvtop
     mangohud
     mangojuice
     gamemode
