@@ -2,6 +2,7 @@
   config,
   pkgs,
   username,
+  inputs,
   ...
 }: {
   home.username = username;
@@ -12,6 +13,15 @@
     defaultSopsFile = ../../secrets/secrets.yaml;
     age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
     defaultSopsFormat = "yaml";
+  };
+
+  imports = [
+    inputs.nixland.homeManagerModules.default
+  ];
+
+  programs.nixland = {
+    enable = true;
+    config = "desktop";
   };
 
   xdg = {
