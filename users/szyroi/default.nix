@@ -2,7 +2,6 @@
   config,
   pkgs,
   username,
-  inputs,
   ...
 }: {
   home.username = username;
@@ -15,10 +14,6 @@
     defaultSopsFormat = "yaml";
   };
 
-  imports = [
-    inputs.nixland.homeManagerModules.default
-  ];
-
   programs.nixland = {
     enable = true;
     config = "desktop";
@@ -30,11 +25,6 @@
       createDirectories = true;
       setSessionVariables = false;
     };
-    configFile."hypr/xdph.conf".text = ''
-      screencopy {
-        allow_token_by_default = true
-      }
-    '';
   };
 
   home.pointerCursor = {
