@@ -10,14 +10,35 @@
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
 
-    gamescopeSession.enable = true;
+    package = pkgs.steamWithMillennium;
+    extraPackages = with pkgs; [
+      mangohud
+      gamescope
+    ];
 
     extraCompatPackages = with pkgs; [
-      protonup-ng
+      proton-ge-bin
     ];
   };
 
+  programs.gamemode = {
+    enable = true;
+    enableRenice = true;
+  };
+
+  programs.gamescope = {
+    enable = true;
+    enableWsi = true;
+    capSysNice = true;
+  };
+
   environment.systemPackages = with pkgs; [
-    steamtinkerlaunch
+    vulkan-tools
+    nvtop
+    mangohud
+    mangojuice
+    gamemode
+    gamescope
+    protontricks
   ];
 }

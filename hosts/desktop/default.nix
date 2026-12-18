@@ -12,9 +12,14 @@
 
   programs.qylock = {
     enable = true;
-    theme = "sword";
-    sddm.enable = true;
+    theme = "clockwork/orbital";
+
     quickshell.enable = true;
+
+    themeOptions.clockwork.orbital = {
+      themeMode = "dark";
+      enableWindup = true;
+    };
   };
 
   services.gnome.gnome-keyring.enable = true;
