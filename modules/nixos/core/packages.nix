@@ -17,5 +17,6 @@
     zathura
     efibootmgr
     sbctl
+    zellij
   ];
 }
