@@ -19,13 +19,19 @@
   services.fprintd.enable = true;
   security.pam.services = {
     login = {
-      fprintAuth = true;
+      # fprintAuth = true;
       enableGnomeKeyring = true;
     };
+
     hyprland = {
       enableGnomeKeyring = true;
     };
-    sddm.fprintAuth = true;
+
+    sddm = {
+      # fprintAuth = true;
+      enableGnomeKeyring = true;
+    };
+
     sudo.fprintAuth = true;
   };
 }

@@ -23,7 +23,11 @@
   };
 
   networking = {
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      wifi.backend = "wpa_supplicant";
+    };
+
     useDHCP = false;
     interfaces.eno1.useDHCP = false;
     firewall = {
